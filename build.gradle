@@ -24,6 +24,7 @@ dependencies {
 
 processResources {
     inputs.property "version", project.version
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     filesMatching("fabric.mod.json") {
         expand "version": project.version
     }
@@ -42,7 +43,6 @@ java {
 sourceSets {
     main {
         java.srcDir "src/main/java"
-        resources.srcDir "src/main/resources"
     }
 }
 

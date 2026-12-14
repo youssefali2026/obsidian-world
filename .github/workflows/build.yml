@@ -22,3 +22,9 @@ jobs:
         run: chmod +x gradlew
       - name: Build
         run: ./gradlew build --stacktrace
+      - name: Upload mod jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: obsidian-world-fabric-1.21.1
+          path: build/libs/*.jar
+          if-no-files-found: error

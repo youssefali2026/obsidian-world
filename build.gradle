@@ -52,6 +52,8 @@ tasks.named("remapJar") {
 }
 
 jar {
+    from sourceSets.main.output
+    from("src/main/resources")
     from("LICENSE") {
         rename { "${it}_${project.archives_base_name}" }
     }

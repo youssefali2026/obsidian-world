@@ -39,6 +39,18 @@ java {
     targetCompatibility = JavaVersion.VERSION_21
 }
 
+sourceSets {
+    main {
+        java.srcDir "src/main/java"
+        resources.srcDir "src/main/resources"
+    }
+}
+
+tasks.named("remapJar") {
+    dependsOn tasks.named("compileJava")
+    dependsOn tasks.named("processResources")
+}
+
 jar {
     from("LICENSE") {
         rename { "${it}_${project.archives_base_name}" }

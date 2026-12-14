@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
+import net.minecraft.block.BedBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -68,14 +69,14 @@ public class ObsidianWorld implements ModInitializer {
     }
 
     private static boolean isProtectedBlock(Block block) {
-        return block == Blocks.SPAWNER
+        return block instanceof BedBlock
+                || block == Blocks.SPAWNER
                 || block == Blocks.BELL
                 || block == Blocks.BEE_NEST
                 || block == Blocks.BEEHIVE
                 || block == Blocks.CHEST
                 || block == Blocks.TRAPPED_CHEST
                 || block == Blocks.BARREL
-                || block == Blocks.BED
                 || block == Blocks.END_PORTAL
                 || block == Blocks.END_PORTAL_FRAME
                 || block == Blocks.END_GATEWAY

@@ -21,7 +21,7 @@ jobs:
       - name: Grant execute permission
         run: chmod +x gradlew
       - name: Build
-        run: ./gradlew build --stacktrace
+        run: ./gradlew clean remapJar build --stacktrace
       - name: Upload mod jar
         uses: actions/upload-artifact@v4
         with:
